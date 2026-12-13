@@ -4,7 +4,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](skills/logseq-markdown/scripts/logseq_lint.py)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Three agent skills for people who keep their notes in a Logseq graph of Markdown files. They teach an agent Logseq's own syntax and come with a linter, so that the agent can check its work before you open the page.
+Five agent skills for people who keep their notes in a Logseq graph of Markdown files. They teach an agent Logseq's own syntax and come with a linter, so that the agent can check its work before you open the page.
 
 These skills were not checked inside the Logseq app. The syntax comes from the [Logseq docs](https://docs.logseq.com/) and the source code of version 0.10.15.
 
@@ -22,7 +22,9 @@ In Claude Code you can also run `/plugin marketplace add NHTanvir/logseq-skills`
 |---|---|
 | [logseq-markdown](skills/logseq-markdown/SKILL.md) | Write pages: blocks, properties, links, tasks, embeds. Has the linter and a [table for Obsidian habits](skills/logseq-markdown/reference/not-obsidian.md) |
 | [logseq-journals](skills/logseq-journals/SKILL.md) | Add to the right journal page, or collect several days |
+| [logseq-queries](skills/logseq-queries/SKILL.md) | Write simple and advanced queries |
 | [logseq-config](skills/logseq-config/SKILL.md) | Read the settings that change how files must look. Never writes them |
+| [logseq-http-api](skills/logseq-http-api/SKILL.md) | Talk to the running app. Reads first, and asks before every write |
 
 ## Use
 
@@ -86,7 +88,7 @@ It reads the journal format, the file name format, the folders and the hidden fi
 
 ## When to use something else
 
-Use these skills when your notes live in a Logseq graph of Markdown files. If they live in Obsidian, use [obsidian-skills](https://github.com/obsidianmd/obsidian-skills).
+Use these skills when your notes live in a Logseq graph of Markdown files. If they live in Obsidian, use [obsidian-skills](https://github.com/obsidianmd/obsidian-skills). There is a [short comparison](docs/logseq-skills-vs-obsidian-skills.md).
 
 ## Questions
 
@@ -98,10 +100,20 @@ Install `logseq-markdown`. It tells the agent to write every line as a block and
 
 Most often no block has that id. The target block needs a line `id:: uuid` with the same UUID. The linter reports such a link as `dangling-ref`, also when the target is on another page.
 
+### How do I write a Logseq advanced query for open TODOs?
+
+Use `(task ?b #{"TODO" "DOING"})` in the `:where` part of a `#+BEGIN_QUERY` block. The [queries skill](skills/logseq-queries/SKILL.md) has the whole query, sorted by priority, and others to copy.
+
+### How do I add a block to today's Logseq journal from a script?
+
+With the app open, send `logseq.Editor.appendBlockInPage` with the title of today's journal and your text to the local HTTP API. The [API skill](skills/logseq-http-api/SKILL.md) has the command. With the app closed, add a line that starts with `- ` to the file that `logseq_lint.py GRAPH --journal today` prints.
+
 ## Limits
 
 - Only graphs of Markdown files. Not Logseq database graphs, Org files or whiteboards.
 - The linter was tried on 104 pages and journals of Logseq's own docs, and on the small graphs in `tests/fixtures`, which are written by hand.
+- The queries in the skill were checked for syntax only. They were not run in the app.
+- The HTTP API skill was written from the docs and the source. The command is tested with a stand-in server, not with a running app.
 - The linter can only suggest file names for graphs with `:file/name-format :triple-lowbar`. Older graphs have no such line in their config.
 - A block indented by spaces is accepted, but skipped levels are only found with tabs.
 - The linter does not know custom macros or plugin syntax.
