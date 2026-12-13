@@ -1,0 +1,9 @@
+{:meta/version 1
+ ;; :journal/file-name-format "dd-MM-yyyy"
+ :preferred-workflow :todo
+ :hidden ["/archived" "/notes.md"]
+ :journal/page-title-format "EEE, MM/dd/yyyy"
+ #_{:pages-directory "elsewhere"}
+ :default-queries {:journals [{:title "NOW" :query [:find (pull ?h [*]) :where [?h :block/marker _]]}]}
+ :query/views {:pprint (fn [r] [:pre.code (pprint r)])}
+ :file/name-format :triple-lowbar}
