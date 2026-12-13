@@ -1,0 +1,3 @@
+- > [!note] Careful
+- ![[Website Redesign]]
+- [[Website Redesign|the site]]
