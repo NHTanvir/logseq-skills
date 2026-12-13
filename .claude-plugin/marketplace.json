@@ -2,6 +2,6 @@
   "name": "logseq-skills",
   "owner": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
   "plugins": [
-    { "name": "logseq", "source": "./", "description": "Teaches AI agents to read and write pages and journals in Logseq Markdown graphs, with a linter.", "version": "0.1.0" }
+    { "name": "logseq", "source": "./", "description": "Teaches AI agents to read and write Logseq Markdown graphs, journals and queries, with a linter.", "version": "0.1.0" }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "logseq",
   "version": "0.1.0",
-  "description": "Teaches AI agents to read and write pages and journals in Logseq Markdown graphs, with a linter.",
+  "description": "Teaches AI agents to read and write Logseq Markdown graphs, journals and queries, with a linter.",
   "author": { "name": "NHTanvir", "url": "https://github.com/NHTanvir" },
   "homepage": "https://github.com/NHTanvir/logseq-skills",
   "repository": "https://github.com/NHTanvir/logseq-skills",
